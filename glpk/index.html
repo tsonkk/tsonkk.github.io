@@ -2,6 +2,7 @@
 <html>
 
 <head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GLPK online</title>
   <!-- glpk.js by Henri Gourvest, https://github.com/hgourvest/glpk.js, GNU GPL v2 -->
@@ -35,8 +36,9 @@
 </head>
 
 <body>
-  <h2>GLPK for Javascript v4.49.0</h2>
-  <textarea id="model" rows="15" cols="50">
+  <table style="margin: auto">
+    <tr><td align="center"><h2>GLPK for Javascript v4.49.0</h2></td></tr>
+    <tr><td><textarea id="model" rows="15" cols="50">
 /* GNU MathProg Language (GMPL) */
 
 var x1 >= 0;
@@ -49,9 +51,10 @@ subject to c2: 2*x1 + 3*x2 <= 24;
 subject to c3:   x1 + 3*x2 >= 18;
 
 end;
-</textarea><br>
-  <button onclick="solve()">Solve</button>
-  <pre id="out"></pre>
+</textarea></td></tr>
+    <tr><td align="center"><button onclick="solve()">Solve</button></td></tr>
+    <tr><td><pre id="out" style="display: table; margin: 1em auto"></pre></td></tr>
+  </table>
 </body>
 
 </html>
