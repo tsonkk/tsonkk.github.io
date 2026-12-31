@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GLPK online</title>
+  <!-- glpk.js by Henri Gourvest, https://github.com/hgourvest/glpk.js, GNU GPL v2 -->
+  <script src="glpk.min.js"></script>
+  <script>
+    function solve() {
+      const out = document.getElementById('out');
+      if (typeof glp_create_prob === 'undefined') {
+        out.textContent = 'Error: glpk.min.js not found (put it in the same folder as this page)';
+        return;
+      }
+      try {
+        // read the GMPL model
+        const tran = glp_mpl_alloc_wksp();
+        glp_mpl_read_model_from_string(tran, 'model', document.getElementById('model').value);
+        glp_mpl_generate(tran, null, null);
+        const lp = glp_create_prob();
+        glp_mpl_build_prob(tran, lp);
+        // presolve + LP relaxation + branch-and-cut
+        const iocp = new IOCP({ presolve: GLP_ON });
+        glp_intopt(lp, iocp);
+        if (glp_mip_status(lp) != GLP_OPT) { out.textContent = 'No optimal solution'; return; }
+        // print the solution
+        let s = 'objective: ' + glp_mip_obj_val(lp) + '\n';
+        for (let j = 1; j <= glp_get_num_cols(lp); j++)
+          s += glp_get_col_name(lp, j) + ' = ' + glp_mip_col_val(lp, j) + '\n';
+        out.textContent = s;
+      } catch (e) { out.textContent = 'Error: ' + (e.message || e); }
+    }
+  </script>
+</head>
+
+<body>
+  <h2>GLPK for Javascript v4.49.0</h2>
+  <textarea id="model" rows="15" cols="50">
+/* GNU MathProg Language (GMPL) */
+
+var x1 >= 0;
+var x2 >= 0;
+
+maximize z:    8*x1 + 6*x2;
+
+subject to c1: 5*x1 + 3*x2 <= 30;
+subject to c2: 2*x1 + 3*x2 <= 24;
+subject to c3:   x1 + 3*x2 >= 18;
+
+end;
+</textarea><br>
+  <button onclick="solve()">Solve</button>
+  <pre id="out"></pre>
+</body>
+
+</html>
