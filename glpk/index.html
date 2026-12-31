@@ -43,27 +43,33 @@
       </td>
     </tr>
     <tr>
-      <td align="center"><small>(Reference to <a href="https://github.com/hgourvest/glpk.js">glpk.js</a> by Henri
-          Gourvest)</small></td>
+      <td align="center">
+        <small>(Reference to <a href="https://github.com/hgourvest/glpk.js">glpk.js</a> by Henri Gourvest)</small>
+      </td>
     </tr>
     <tr>
-      <td><textarea id="model" rows="15" cols="50">
+      <td>
+        <textarea id="model" rows="15" cols="50">
 /* GNU MathProg Language (GMPL) */
 
-var x1 >= 0;
-var x2 >= 0;
+var x1 binary;
+var x2 integer >= 0;
+var x3 >= 0;
 
-maximize z:    8*x1 + 6*x2;
+maximize z:    4*x1 + 5*x2 + 6*x3;
 
-subject to c1: 5*x1 + 3*x2 <= 30;
-subject to c2: 2*x1 + 3*x2 <= 24;
-subject to c3:   x1 + 3*x2 >= 18;
+subject to c1: 2*x1 +   x2 + 2*x3 <= 7;
+subject to c2:   x1 + 3*x2 +   x3 <= 9;
+subject to c3:   x1 +   x2 + 3*x3 <= 8;
 
 end;
-      </textarea></td>
+        </textarea>
+      </td>
     </tr>
     <tr>
-      <td align="center"><button onclick="solve()">Solve</button></td>
+      <td align="center">
+        <button onclick="solve()">Solve</button>
+      </td>
     </tr>
     <tr>
       <td>
